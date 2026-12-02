@@ -22,8 +22,9 @@ public class WrongQuestionServiceImpl implements WrongQuestionService {
     }
 
     @Override
-    public WrongQuestion getById(Integer id) {
-        return wrongQuestionMapper.selectById(id);
+    public WrongQuestion getById(Integer id, Integer currentUserId) {
+        WrongQuestion wrong = mustOwn(id, currentUserId);
+        return wrong;
     }
 
     @Override
@@ -49,15 +50,39 @@ public class WrongQuestionServiceImpl implements WrongQuestionService {
     }
 
     @Override
-    public void update(WrongQuestion wrongQuestion) {
+    public void update(WrongQuestion wrongQuestion, Integer currentUserId) {
         if (wrongQuestion.getId() == null) {
             throw new RuntimeException("错题记录不能为空");
         }
+        // 校验该错题归属当前登录用户，防止遍历ID修改他人错题
+        mustOwn(wrongQuestion.getId(), currentUserId);
         wrongQuestionMapper.update(wrongQuestion);
     }
 
     @Override
-    public void delete(Integer id) {
+    public void delete(Integer id, Integer currentUserId) {
+        // 校验该错题归属当前登录用户，防止遍历ID删除他人错题
+        mustOwn(id, currentUserId);
         wrongQuestionMapper.deleteById(id);
+    }
+
+    /**
+     * 按ID取错题并校验归属；记录不存在或不属于当前用户均抛出异常。
+     */
+    private WrongQuestion mustOwn(Integer id, Integer currentUserId) {
+        if (id == null) {
+            throw new RuntimeException("错题记录不能为空");
+        }
+        if (currentUserId == null) {
+            throw new RuntimeException("登录状态异常，请重新登录");
+        }
+        WrongQuestion wrong = wrongQuestionMapper.selectById(id);
+        if (wrong == null) {
+            throw new RuntimeException("错题记录不存在");
+        }
+        if (!currentUserId.equals(wrong.getUserId())) {
+            throw new RuntimeException("无权操作他人的错题记录");
+        }
+        return wrong;
     }
 }

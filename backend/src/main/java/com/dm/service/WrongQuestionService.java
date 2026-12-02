@@ -14,9 +14,9 @@ public interface WrongQuestionService {
     List<WrongQuestion> list(Integer userId, String subject, Integer mastered);
 
     /**
-     * 根据ID查询错题
+     * 根据ID查询错题（校验归属当前用户）
      */
-    WrongQuestion getById(Integer id);
+    WrongQuestion getById(Integer id, Integer currentUserId);
 
     /**
      * 添加错题
@@ -24,12 +24,12 @@ public interface WrongQuestionService {
     void add(WrongQuestion wrongQuestion);
 
     /**
-     * 更新错题（标记掌握/修改错误原因）
+     * 更新错题（标记掌握/修改错误原因，校验归属当前用户）
      */
-    void update(WrongQuestion wrongQuestion);
+    void update(WrongQuestion wrongQuestion, Integer currentUserId);
 
     /**
-     * 删除错题
+     * 删除错题（校验归属当前用户）
      */
-    void delete(Integer id);
+    void delete(Integer id, Integer currentUserId);
 }

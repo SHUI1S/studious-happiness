@@ -43,11 +43,11 @@ public class WrongQuestionController {
     }
 
     /**
-     * 根据ID查询错题详情
+     * 根据ID查询错题详情（仅可查看本人错题）
      */
     @GetMapping("/{id}")
-    public Result getById(@PathVariable Integer id) {
-        WrongQuestion wrongQuestion = wrongQuestionService.getById(id);
+    public Result getById(@PathVariable Integer id, HttpServletRequest request) {
+        WrongQuestion wrongQuestion = wrongQuestionService.getById(id, currentUserId(request));
         return Result.success(wrongQuestion);
     }
 
@@ -62,21 +62,22 @@ public class WrongQuestionController {
     }
 
     /**
-     * 更新错题（标记掌握）
+     * 更新错题（标记掌握，仅可修改本人错题）
      */
     @PutMapping("/{id}")
-    public Result update(@PathVariable Integer id, @RequestBody WrongQuestion wrongQuestion) {
+    public Result update(@PathVariable Integer id, @RequestBody WrongQuestion wrongQuestion,
+                         HttpServletRequest request) {
         wrongQuestion.setId(id);
-        wrongQuestionService.update(wrongQuestion);
+        wrongQuestionService.update(wrongQuestion, currentUserId(request));
         return Result.success("更新成功", null);
     }
 
     /**
-     * 删除错题
+     * 删除错题（仅可删除本人错题）
      */
     @DeleteMapping("/{id}")
-    public Result delete(@PathVariable Integer id) {
-        wrongQuestionService.delete(id);
+    public Result delete(@PathVariable Integer id, HttpServletRequest request) {
+        wrongQuestionService.delete(id, currentUserId(request));
         return Result.success("删除成功", null);
     }
 }
