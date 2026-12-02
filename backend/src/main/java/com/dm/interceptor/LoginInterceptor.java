@@ -19,6 +19,7 @@ public class LoginInterceptor implements HandlerInterceptor {
         User loginUser = session == null ? null : (User) session.getAttribute("loginUser");
 
         if (loginUser == null) {
+            response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
             response.setContentType("application/json;charset=UTF-8");
             response.getWriter().write("{\"code\":401,\"message\":\"未登录或登录已过期，请先登录\",\"data\":null}");
             return false;
