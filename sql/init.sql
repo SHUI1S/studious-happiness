@@ -7,10 +7,17 @@ CREATE DATABASE IF NOT EXISTS dm_study DEFAULT CHARACTER SET utf8mb4 COLLATE utf
 
 USE dm_study;
 
+-- 关闭外键约束检查，保证脚本可重复执行（先删被引用的父表会被外键拦住）
+SET FOREIGN_KEY_CHECKS = 0;
+
+-- 按子表到父表的顺序删除：错题表 -> 题库表 -> 用户表
+DROP TABLE IF EXISTS `wrong_question`;
+DROP TABLE IF EXISTS `question`;
+DROP TABLE IF EXISTS `user`;
+
 -- ----------------------------
 -- 用户表
 -- ----------------------------
-DROP TABLE IF EXISTS `user`;
 CREATE TABLE `user` (
   `id` INT PRIMARY KEY AUTO_INCREMENT COMMENT '用户ID',
   `username` VARCHAR(50) NOT NULL UNIQUE COMMENT '用户名',
@@ -23,7 +30,6 @@ CREATE TABLE `user` (
 -- ----------------------------
 -- 题库表
 -- ----------------------------
-DROP TABLE IF EXISTS `question`;
 CREATE TABLE `question` (
   `id` INT PRIMARY KEY AUTO_INCREMENT COMMENT '题目ID',
   `subject` VARCHAR(50) NOT NULL COMMENT '学科: 数学/英语/Java/计算机网络等',
@@ -43,7 +49,6 @@ CREATE TABLE `question` (
 -- ----------------------------
 -- 错题表
 -- ----------------------------
-DROP TABLE IF EXISTS `wrong_question`;
 CREATE TABLE `wrong_question` (
   `id` INT PRIMARY KEY AUTO_INCREMENT COMMENT '错题ID',
   `user_id` INT NOT NULL COMMENT '用户ID',
@@ -55,6 +60,9 @@ CREATE TABLE `wrong_question` (
   FOREIGN KEY (user_id) REFERENCES `user`(id),
   FOREIGN KEY (question_id) REFERENCES question(id)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COMMENT='错题表';
+
+-- 恢复外键约束检查
+SET FOREIGN_KEY_CHECKS = 1;
 
 -- =============================================
 -- 测试数据
