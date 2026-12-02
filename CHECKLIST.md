@@ -13,7 +13,7 @@
 | 3 | 源码分层完整，无"只在报告里、仓库里没有"的文件 | controller / service / impl / mapper / entity / dto / interceptor / exception / util 齐全，编译通过 | ✅ 符合 | — |
 | 4 | 数据库初始化脚本 | 已删除根目录重复 `init.sql`，仅保留 `sql/init.sql` | ✅ 已去重 | — |
 | 5 | 配对部署证据：README"配对部署验证"小节 + 搭档仓库记录 / issue / 截图 | README 已留占位小节，证据待补 | ❌ 待实验六、七 | 双向部署后填写搭档姓名、环境、证据链接 |
-| 6 | 累计有意义 commit ≥15 次 | 本地共 14 次且已推送 `origin/main`；距 15 次仍差 1 | ⚠️ 接近达标 | 后续联调修复、部署证据等迭代再补提交，不靠空提交刷数 |
+| 6 | 累计有意义 commit ≥15 次 | 本地共 16 次且已推送 `origin/main`，达标 | ✅ 符合 | 后续迭代按需继续补充 |
 | 7 | 仓库无 `jakarta.*`、Tomcat10 配置、JakartaEE 依赖 | 全局搜索 `jakarta` 0 命中；pom 为 `javax.servlet-api 4.0.1` | ✅ 符合 | — |
 
 ## 二、技术基线核查（对照课程 JavaEE8 基线）
