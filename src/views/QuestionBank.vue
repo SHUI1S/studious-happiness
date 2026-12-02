@@ -21,7 +21,7 @@
         </el-form-item>
         <el-form-item>
           <el-button type="primary" icon="el-icon-search" @click="loadData">查询</el-button>
-          <el-button type="success" icon="el-icon-plus" @click="openAddDialog">添加题目</el-button>
+          <el-button v-if="isAdmin" type="success" icon="el-icon-plus" @click="openAddDialog">添加题目</el-button>
         </el-form-item>
       </el-form>
     </el-card>
@@ -44,7 +44,7 @@
         <el-table-column label="操作" width="180">
           <template slot-scope="scope">
             <el-button size="mini" @click="viewDetail(scope.row)">详情</el-button>
-            <el-button size="mini" type="danger" @click="handleDelete(scope.row)">删除</el-button>
+            <el-button v-if="isAdmin" size="mini" type="danger" @click="handleDelete(scope.row)">删除</el-button>
           </template>
         </el-table-column>
       </el-table>
@@ -135,6 +135,12 @@ export default {
         subject: '', type: '单选', content: '', optionA: '', optionB: '',
         optionC: '', optionD: '', answer: '', analysis: '', knowledgePoint: '', difficulty: 2
       }
+    }
+  },
+  computed: {
+    isAdmin() {
+      const user = JSON.parse(localStorage.getItem('user') || '{}')
+      return user.role === 2
     }
   },
   created() {
