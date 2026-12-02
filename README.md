@@ -162,6 +162,22 @@ studious-happiness/
 - 部署环境：Windows + JDK 1.8.0_504 + Maven 3.9.9 + MySQL 8.0.28；搭档项目以可执行 jar 运行于本机 8082 端口
 - 结果：从 `git clone` 开始独立构建，未改动对方业务源码；登录、工作台、纳税人档案、申报管理页面实测通过，走查截图与部署步骤见实验六报告。
 
-### 9.2 搭档独立部署本项目（待回填）
+### 9.2 搭档独立部署本项目（已确认，环境版本与实拍截图待补）
 
 > 搭档：柏丁龙（24110741097），已在其环境独立部署本仓库并确认运行成功；其操作系统 + JDK + Tomcat9 + MySQL 版本与实拍截图待补回后登记。
+
+## 十、实验报告
+
+实验一至实验八报告（Word）存放于 `docs/reports/`：
+
+| 实验 | 文档 |
+| --- | --- |
+| 实验一 | `docs/reports/实验一 JavaEE8开发环境与Servlet基础.docx` |
+| 实验二 | `docs/reports/实验二 JSP-Servlet-MVC与JDBC-CRUD.docx` |
+| 实验三 | `docs/reports/实验三 会话过滤器JSTL与分层重构.docx` |
+| 实验四 | `docs/reports/实验四 AI辅助编程入门与正式选题.docx` |
+| 实验五 | `docs/reports/实验五 核心业务闭环与首次部署.docx` |
+| 实验六 | `docs/reports/实验六 配对编程与搭档项目部署.docx` |
+| 实验七 | `docs/reports/实验七 双向部署确认与部署加固.docx` |
+| 实验八 | `docs/reports/实验八 GitHub最终提交与课程总结.docx` |
+| 配套表单 | `docs/reports/搭档部署本项目确认单.docx` |
