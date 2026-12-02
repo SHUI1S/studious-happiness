@@ -41,9 +41,10 @@
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="180">
+        <el-table-column label="操作" width="240">
           <template slot-scope="scope">
             <el-button size="mini" @click="viewDetail(scope.row)">详情</el-button>
+            <el-button size="mini" type="warning" @click="openAddWrong(scope.row)">加入错题</el-button>
             <el-button v-if="isAdmin" size="mini" type="danger" @click="handleDelete(scope.row)">删除</el-button>
           </template>
         </el-table-column>
@@ -117,6 +118,25 @@
         <el-button type="primary" @click="handleAdd">确 定</el-button>
       </div>
     </el-dialog>
+
+    <!-- 加入错题本弹窗 -->
+    <el-dialog title="加入错题本" :visible.sync="wrongVisible" width="500px">
+      <div v-if="currentWrongQuestion">
+        <p><strong>题目：</strong>{{ currentWrongQuestion.content }}</p>
+        <el-form :model="wrongForm" label-width="90px">
+          <el-form-item label="你的答案">
+            <el-input v-model="wrongForm.userAnswer" placeholder="填写你当时选错的答案"></el-input>
+          </el-form-item>
+          <el-form-item label="错误原因">
+            <el-input type="textarea" v-model="wrongForm.wrongReason" :rows="3" placeholder="记录错因，便于后续复习"></el-input>
+          </el-form-item>
+        </el-form>
+      </div>
+      <div slot="footer">
+        <el-button @click="wrongVisible = false">取 消</el-button>
+        <el-button type="primary" @click="submitAddWrong">加入错题本</el-button>
+      </div>
+    </el-dialog>
   </div>
 </template>
 
@@ -134,7 +154,10 @@ export default {
       addForm: {
         subject: '', type: '单选', content: '', optionA: '', optionB: '',
         optionC: '', optionD: '', answer: '', analysis: '', knowledgePoint: '', difficulty: 2
-      }
+      },
+      wrongVisible: false,
+      currentWrongQuestion: null,
+      wrongForm: { questionId: null, userAnswer: '', wrongReason: '' }
     }
   },
   computed: {
@@ -165,6 +188,23 @@ export default {
     viewDetail(row) {
       this.currentQuestion = row
       this.detailVisible = true
+    },
+    openAddWrong(row) {
+      this.currentWrongQuestion = row
+      this.wrongForm = { questionId: row.id, userAnswer: '', wrongReason: '' }
+      this.wrongVisible = true
+    },
+    submitAddWrong() {
+      this.$http.post('/api/wrong', this.wrongForm).then(res => {
+        if (res.data.code === 200) {
+          this.$message.success('已加入错题本')
+          this.wrongVisible = false
+        } else {
+          this.$message.error(res.data.message)
+        }
+      }).catch(() => {
+        this.$message.error('网络异常，加入失败')
+      })
     },
     openAddDialog() {
       this.addVisible = true
