@@ -126,6 +126,12 @@ npm run serve
 
 > 注意：仓库根目录的 `mock-server.js` 是早期纯前端演示用的 Node 假后端，占用 8081 端口。联调 SSM 后端时**不要同时启动它**，以免端口冲突；正式交付以后端工程为准。
 
+### 5.3 本机浏览器走查记录（2026-12-02）
+
+前端经代理 `http://localhost:8080` 登录 `student / 123456` 后，依次走通：题库管理（10 道题，学生视角无添加/删除按钮）、错题本（5 条错题及掌握状态）、错题分析（总数/已掌握/未掌握/掌握率卡片、学科与题型分布图、薄弱知识点 TOP5、学习建议）。截图见 `docs/screenshots/`：`01-login.png`、`02-question-bank.png`、`03-wrong-book.png`、`04-analysis.png`。
+
+> 会话保持说明：后端会话 Cookie 路径已设为 `/`，前端代理对 Cookie 做了 `cookiePathRewrite`/`cookieDomainRewrite`，axios 开启 `withCredentials`，避免代理场景下 JSESSIONID 不回传导致登录后接口 401。
+
 ### 5.2 生产构建（可选）
 
 ```bash
