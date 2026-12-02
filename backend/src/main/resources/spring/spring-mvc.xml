@@ -11,8 +11,8 @@
        http://www.springframework.org/schema/mvc
        http://www.springframework.org/schema/mvc/spring-mvc.xsd">
 
-    <!-- 扫描Controller -->
-    <context:component-scan base-package="com.dm.controller"/>
+    <!-- 扫描Controller与全局异常处理器 -->
+    <context:component-scan base-package="com.dm.controller,com.dm.exception"/>
 
     <!-- 开启MVC注解驱动 -->
     <mvc:annotation-driven>
@@ -30,13 +30,24 @@
     <!-- 静态资源放行 -->
     <mvc:default-servlet-handler/>
 
-    <!-- 跨域配置 -->
+    <!-- 跨域配置：仅放行前端开发来源；生产环境按实际域名调整 -->
     <mvc:cors>
         <mvc:mapping path="/**"
-                     allowed-origins="*"
+                     allowed-origins="http://localhost:8080"
                      allowed-methods="GET,POST,PUT,DELETE,OPTIONS"
                      allowed-headers="*"
                      max-age="3600"/>
     </mvc:cors>
+
+    <!-- 登录拦截器：除登录、注册外，其余接口均需登录态。
+         注意：DispatcherServlet 已映射 /api/*，此处路径为Servlet内路径，不含 /api 前缀 -->
+    <mvc:interceptors>
+        <mvc:interceptor>
+            <mvc:mapping path="/**"/>
+            <mvc:exclude-mapping path="/user/login"/>
+            <mvc:exclude-mapping path="/user/register"/>
+            <bean class="com.dm.interceptor.LoginInterceptor"/>
+        </mvc:interceptor>
+    </mvc:interceptors>
 
 </beans>

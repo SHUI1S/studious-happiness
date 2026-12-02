@@ -60,10 +60,10 @@ CREATE TABLE `wrong_question` (
 -- 测试数据
 -- =============================================
 
--- 用户数据
+-- 用户数据（密码为 123456 经 SHA-256 加盐后的哈希，见后端 com.dm.util.PasswordUtils）
 INSERT INTO `user` (username, password, nickname, role) VALUES
-('admin', '123456', '管理员', 2),
-('student', '123456', '小明', 1);
+('admin', '0d07a516d9830c755c8807423e4914462db781671695dd312b3f6cabeb745434', '管理员', 2),
+('student', '0d07a516d9830c755c8807423e4914462db781671695dd312b3f6cabeb745434', '小明', 1);
 
 -- 题库数据
 INSERT INTO `question` (subject, type, content, option_a, option_b, option_c, option_d, answer, analysis, knowledge_point, difficulty) VALUES
