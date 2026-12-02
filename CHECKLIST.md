@@ -2,7 +2,7 @@
 
 > 仓库：SHUI1S/studious-happiness　核查日期：2026-12-02
 > 核查方式：源码静态审查 + 本机 `mvn clean package` 构建验证（JDK 1.8.0_504 / Maven 3.9.9）
-> 最新状态：两次加固后重新打包 **BUILD SUCCESS**，23 个源文件编译通过，产出 `target/dm-study.war`
+> 最新状态：三轮加固后重新打包 **BUILD SUCCESS**，23 个源文件编译通过，产出 `target/dm-study.war`；本地与 `origin/main` 齐平，共 25 次提交
 
 ## 一、最终仓库检查清单（实验八要求）
 
@@ -13,7 +13,7 @@
 | 3 | 源码分层完整，无"只在报告里、仓库里没有"的文件 | controller / service / impl / mapper / entity / dto / interceptor / exception / util 齐全，编译通过 | ✅ 符合 | — |
 | 4 | 数据库初始化脚本 | 已删除根目录重复 `init.sql`，仅保留 `sql/init.sql` | ✅ 已去重 | — |
 | 5 | 配对部署证据：README"配对部署验证"小节 + 搭档仓库记录 / issue / 截图 | README 已留占位小节，证据待补 | ❌ 待实验六、七 | 双向部署后填写搭档姓名、环境、证据链接 |
-| 6 | 累计有意义 commit ≥15 次 | 本地共 16 次且已推送 `origin/main`，达标 | ✅ 符合 | 后续迭代按需继续补充 |
+| 6 | 累计有意义 commit ≥15 次 | 本地共 25 次且已推送 `origin/main`，达标 | ✅ 符合 | 后续迭代按需继续补充 |
 | 7 | 仓库无 `jakarta.*`、Tomcat10 配置、JakartaEE 依赖 | 全局搜索 `jakarta` 0 命中；pom 为 `javax.servlet-api 4.0.1` | ✅ 符合 | — |
 
 ## 二、技术基线核查（对照课程 JavaEE8 基线）
@@ -54,6 +54,16 @@
 | 代理会话保持 | 后端会话 Cookie 路径绑定 `/dm-study`，前端经代理访问 `/api` 路径时浏览器不回传 JSESSIONID，导致登录后接口仍 401 | web.xml 将会话 Cookie `path` 设为 `/`；代理 `cookiePathRewrite`/`cookieDomainRewrite` 重写；axios 开启 `withCredentials` | 浏览器实测登录后题库/错题/分析均正常 |
 | 配置说明 | 数据库密码直接写在提交的配置里 | `jdbc.properties` 加注释，提示生产环境外置；值仍保留本地测试账号 | — |
 | 越权（残余） | 错题单条 `getById/update/delete` 仅按错题 ID 操作，可遍历 ID 查看/改删他人错题 | Service 层 `mustOwn` 先查记录并与会话用户比对，非本人抛"无权操作他人错题记录"；Controller 传入当前用户 ID | 编译通过 |
+
+### 3.3 现场演示健壮性加固（第三轮，P0）
+
+| 类别 | 问题 | 修复措施 | 验证 |
+| --- | --- | --- | --- |
+| 初始化脚本 | `init.sql` 先删被外键引用的父表，二次执行报外键约束错误 | 关闭 `FOREIGN_KEY_CHECKS`，按错题表→题库表→用户表顺序删表，结束后恢复 | 脚本连续执行两遍退出码 0 |
+| 删题健壮性 | 删除被错题引用的题目时外键异常可能把 SQL 片段透出到前端 | 删除前统计错题引用数，被引用时返回"已被 N 条错题引用"业务提示；`DataIntegrityViolationException` 统一兜底为友好提示 | 管理员实测：引用题提示引用数、不存在题提示不存在、学生越权提示无权限 |
+| 业务闭环 | 前端无"加入错题本"入口，错题只能来自种子数据 | 题库行新增"加入错题本"弹窗，填写错选答案与错误原因后 `POST /api/wrong`，后端去重提示回显 | 接口实测加入成功、重复加入被拦截；前端生产构建通过 |
+| 局域网访问 | devServer 仅监听 localhost，且 `cookieDomainRewrite: 'localhost'` 会让局域网 IP 访问时 Cookie 被丢弃 | `host: '0.0.0.0'`，`cookieDomainRewrite` 置空改为 host-only Cookie | 配置核对，dev server 已重启加载 |
+| 未登录处理 | 拦截器只写 JSON 未设 HTTP 状态码，前端无统一 401 处理，会话过期易白屏 | 拦截器返回 `401`；axios 响应拦截器识别 401 后清理本地登录态并跳转登录页 | 未登录请求实测返回 HTTP 401 + 标准 JSON |
 
 ## 四、仍待改进项（报告审查时需说明）
 

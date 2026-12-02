@@ -56,7 +56,7 @@ mysql -u root -p < sql/init.sql
 # 打开 sql/init.sql，整份执行
 ```
 
-3. 校验：应生成数据库 `dm_study`，三张表 `user`、`question`、`wrong_question`，并写入 2 个用户、10 道题、5 条错题。
+3. 校验：应生成数据库 `dm_study`，三张表 `user`、`question`、`wrong_question`，并写入 2 个用户、10 道题、5 条错题。脚本已关闭外键检查并按子表到父表顺序删表，可重复执行不会报外键约束错误。
 
 默认测试账号（数据库中存储的是 SHA-256 加盐哈希，登录时仍输入下面的明文密码）：
 
@@ -130,7 +130,7 @@ npm run serve
 
 前端经代理 `http://localhost:8080` 登录 `student / 123456` 后，依次走通：题库管理（10 道题，学生视角无添加/删除按钮）、错题本（5 条错题及掌握状态）、错题分析（总数/已掌握/未掌握/掌握率卡片、学科与题型分布图、薄弱知识点 TOP5、学习建议）。截图见 `docs/screenshots/`：`01-login.png`、`02-question-bank.png`、`03-wrong-book.png`、`04-analysis.png`。
 
-> 会话保持说明：后端会话 Cookie 路径已设为 `/`，前端代理对 Cookie 做了 `cookiePathRewrite`/`cookieDomainRewrite`，axios 开启 `withCredentials`，避免代理场景下 JSESSIONID 不回传导致登录后接口 401。
+> 会话保持说明：后端会话 Cookie 路径已设为 `/`，前端代理对 Cookie 做了 `cookiePathRewrite`，`cookieDomainRewrite` 置空改为 host-only Cookie（避免按 localhost 写 Domain 导致局域网 IP 访问时被浏览器丢弃），axios 开启 `withCredentials`，避免代理场景下 JSESSIONID 不回传导致登录后接口 401。devServer 监听 `0.0.0.0`，允许同一局域网内其他设备通过本机 IP 访问。
 
 ### 5.2 生产构建（可选）
 
@@ -145,7 +145,7 @@ npm run build
 1. 用 `student / 123456` 登录，进入题库管理页；
 2. 题库列表可按学科、题型、关键词筛选；
 3. 新增一道题目，列表刷新后可见；
-4. 进入错题本，可查看错题、按学科/掌握状态筛选、标记掌握；
+4. 在题库选择题目"加入错题本"，填写错选答案与错误原因；进入错题本可查看错题、按学科/掌握状态筛选、标记掌握；
 5. 进入错题分析，概览卡片、学科饼图、题型柱状图、薄弱知识点 TOP5 与学习建议正常展示；
 6. 数据库客户端中可查到新增的题目/错题记录。
 
@@ -157,7 +157,7 @@ npm run build
 
 | 用例 | 请求 | 结果 |
 | --- | --- | --- |
-| 未登录访问受保护接口 | `GET /dm-study/api/question/subjects` | 返回 `code=401`，提示先登录 |
+| 未登录访问受保护接口 | `GET /dm-study/api/question/subjects` | HTTP `401`，返回 `code=401`，提示先登录 |
 | 学生登录 | `POST /user/login`（student/123456） | `code=200`，返回用户（role=1，密码不回传） |
 | 学科列表 | `GET /question/subjects` | 返回 5 个学科 |
 | 错题列表 | `GET /wrong/list` | 返回当前用户 5 条错题及关联题目 |
@@ -165,7 +165,10 @@ npm run build
 | 按学科/题型统计 | `GET /analysis/bySubject`、`/analysis/byType` | 统计数量与占比正确 |
 | 学生越权加题 | `POST /question`（role=1） | `code=500`，"无权限：仅管理员可维护题库" |
 | 管理员加题 | admin 登录后 `POST /question` | `code=200`，添加成功（测试数据已清理） |
+| 加入错题本 | `POST /wrong`（新题目，带错选答案与错因） | `code=200`，添加成功（测试记录已清理） |
 | 错题重复加入 | `POST /wrong`（题目已存在） | "该题目已在错题本中，请勿重复添加" |
+| 删除被引用题目 | `DELETE /question/1`（已被错题引用） | "该题目已被 1 条错题引用，不能删除"，未透出数据库异常 |
+| 删除不存在题目 | `DELETE /question/999` | "题目不存在或已被删除" |
 | 访问不存在错题 | `GET /wrong/999` | "错题记录不存在" |
 
 
