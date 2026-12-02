@@ -37,6 +37,11 @@ public interface QuestionMapper {
     int deleteById(@Param("id") Integer id);
 
     /**
+     * 统计该题目被多少条错题记录引用（删除前校验）
+     */
+    int countWrongReferences(@Param("id") Integer id);
+
+    /**
      * 查询所有学科列表
      */
     List<String> selectAllSubjects();

@@ -1,6 +1,7 @@
 package com.dm.exception;
 
 import com.dm.dto.Result;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
 
@@ -10,6 +11,14 @@ import org.springframework.web.bind.annotation.RestControllerAdvice;
  */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
+    /**
+     * 数据完整性/外键约束异常：不向透出数据库 SQL 或约束细节，返回友好提示。
+     */
+    @ExceptionHandler(DataIntegrityViolationException.class)
+    public Result handleDataIntegrity(DataIntegrityViolationException e) {
+        return Result.error(400, "数据关联冲突，操作未能完成，请检查关联记录后重试");
+    }
 
     /**
      * 业务运行时异常：返回异常提示信息。

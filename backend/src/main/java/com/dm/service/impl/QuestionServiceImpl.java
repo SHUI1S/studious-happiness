@@ -43,6 +43,15 @@ public class QuestionServiceImpl implements QuestionService {
 
     @Override
     public void delete(Integer id) {
+        Question exist = questionMapper.selectById(id);
+        if (exist == null) {
+            throw new RuntimeException("题目不存在或已被删除");
+        }
+        // 删除前校验：被错题引用的题目不允许直接删除，避免外键约束异常透出到前端
+        int refs = questionMapper.countWrongReferences(id);
+        if (refs > 0) {
+            throw new RuntimeException("该题目已被 " + refs + " 条错题引用，不能删除；请先在错题本移除相关记录");
+        }
         questionMapper.deleteById(id);
     }
 

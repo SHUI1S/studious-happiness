@@ -66,6 +66,10 @@
         DELETE FROM question WHERE id = #{id}
     </delete>
 
+    <select id="countWrongReferences" resultType="int">
+        SELECT COUNT(*) FROM wrong_question WHERE question_id = #{id}
+    </select>
+
     <select id="selectAllSubjects" resultType="string">
         SELECT DISTINCT subject FROM question ORDER BY subject
     </select>
