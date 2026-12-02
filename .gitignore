@@ -1,0 +1,26 @@
+# ---- Maven 构建产物 ----
+backend/target/
+target/
+*.war
+*.jar
+*.class
+
+# ---- Node / 前端 ----
+node_modules/
+dist/
+npm-debug.log*
+yarn-error.log*
+
+# ---- IDE ----
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.settings/
+
+# ---- 日志与临时文件 ----
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
