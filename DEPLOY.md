@@ -12,7 +12,7 @@
 | JDK | 8（推荐 1.8.x），不使用高版本编译 | 1.8.0_504 |
 | Maven | 3.8+ | 3.9.9 |
 | Tomcat | 9.0.x（**不要用 Tomcat 10+**） | 9.0.118 / 9.0.123 |
-| MySQL | 8.0.x | 8.0 |
+| MySQL | 8.0.x | 8.0.28（绿色版，datadir `E:\mysql\data`） |
 | Node.js | 14+（前端构建） | — |
 | 浏览器 | Chrome / Edge 现代版本 | — |
 
@@ -142,6 +142,26 @@ npm run build
 4. 进入错题本，可查看错题、按学科/掌握状态筛选、标记掌握；
 5. 进入错题分析，概览卡片、学科饼图、题型柱状图、薄弱知识点 TOP5 与学习建议正常展示；
 6. 数据库客户端中可查到新增的题目/错题记录。
+
+### 本机实测记录（2026-12-02）
+
+环境：JDK 1.8.0_504 + Maven 3.9.9 + Tomcat 9.0.118（端口 8081）+ MySQL 8.0.28，后端上下文 `/dm-study`。
+
+已通过的接口实测：
+
+| 用例 | 请求 | 结果 |
+| --- | --- | --- |
+| 未登录访问受保护接口 | `GET /dm-study/api/question/subjects` | 返回 `code=401`，提示先登录 |
+| 学生登录 | `POST /user/login`（student/123456） | `code=200`，返回用户（role=1，密码不回传） |
+| 学科列表 | `GET /question/subjects` | 返回 5 个学科 |
+| 错题列表 | `GET /wrong/list` | 返回当前用户 5 条错题及关联题目 |
+| 分析概览 | `GET /analysis/overview` | total=5, mastered=2, notMastered=3, masterRate=40.0 |
+| 按学科/题型统计 | `GET /analysis/bySubject`、`/analysis/byType` | 统计数量与占比正确 |
+| 学生越权加题 | `POST /question`（role=1） | `code=500`，"无权限：仅管理员可维护题库" |
+| 管理员加题 | admin 登录后 `POST /question` | `code=200`，添加成功（测试数据已清理） |
+| 错题重复加入 | `POST /wrong`（题目已存在） | "该题目已在错题本中，请勿重复添加" |
+| 访问不存在错题 | `GET /wrong/999` | "错题记录不存在" |
+
 
 > 实验五要求：除本机浏览器外，需用**另一台电脑或手机**访问同一地址（`http://<本机IP>:端口/...`），截图保留地址栏 URL 作为外部部署证据。
 
