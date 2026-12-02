@@ -89,7 +89,6 @@ export default {
   name: 'Analysis',
   data() {
     return {
-      userId: JSON.parse(localStorage.getItem('user') || '{}').id || 2,
       overview: { total: 0, mastered: 0, notMastered: 0, masterRate: 0 },
       bySubject: [],
       byType: [],
@@ -103,14 +102,14 @@ export default {
   methods: {
     loadData() {
       // 加载概览
-      this.$http.get('/api/analysis/overview', { params: { userId: this.userId } }).then(res => {
+      this.$http.get('/api/analysis/overview').then(res => {
         if (res.data.code === 200) {
           this.overview = res.data.data
         }
       })
 
       // 加载学科统计
-      this.$http.get('/api/analysis/bySubject', { params: { userId: this.userId } }).then(res => {
+      this.$http.get('/api/analysis/bySubject').then(res => {
         if (res.data.code === 200) {
           this.bySubject = res.data.data
           this.$nextTick(() => this.renderSubjectChart())
@@ -118,7 +117,7 @@ export default {
       })
 
       // 加载题型统计
-      this.$http.get('/api/analysis/byType', { params: { userId: this.userId } }).then(res => {
+      this.$http.get('/api/analysis/byType').then(res => {
         if (res.data.code === 200) {
           this.byType = res.data.data
           this.$nextTick(() => this.renderTypeChart())
@@ -126,7 +125,7 @@ export default {
       })
 
       // 加载完整报告（含学习建议）
-      this.$http.get('/api/analysis/report', { params: { userId: this.userId } }).then(res => {
+      this.$http.get('/api/analysis/report').then(res => {
         if (res.data.code === 200) {
           this.topKnowledge = (res.data.data.byKnowledge || []).slice(0, 5)
           this.suggestions = res.data.data.suggestions || []

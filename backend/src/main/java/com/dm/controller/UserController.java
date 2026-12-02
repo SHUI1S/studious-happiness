@@ -6,6 +6,8 @@ import com.dm.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpSession;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -20,10 +22,10 @@ public class UserController {
     private UserService userService;
 
     /**
-     * 登录
+     * 登录：校验通过后把用户信息写入 Session
      */
     @PostMapping("/login")
-    public Result login(@RequestBody Map<String, String> params) {
+    public Result login(@RequestBody Map<String, String> params, HttpServletRequest request) {
         try {
             String username = params.get("username");
             String password = params.get("password");
@@ -31,6 +33,10 @@ public class UserController {
 
             // 不返回密码
             user.setPassword(null);
+
+            // 写入登录态，供拦截器与后续接口取用
+            HttpSession session = request.getSession();
+            session.setAttribute("loginUser", user);
 
             Map<String, Object> data = new HashMap<>();
             data.put("user", user);
@@ -58,11 +64,24 @@ public class UserController {
     }
 
     /**
-     * 获取用户信息
+     * 注销：销毁当前会话
      */
-    @GetMapping("/info/{id}")
-    public Result info(@PathVariable Integer id) {
-        User user = userService.getById(id);
+    @PostMapping("/logout")
+    public Result logout(HttpServletRequest request) {
+        HttpSession session = request.getSession(false);
+        if (session != null) {
+            session.invalidate();
+        }
+        return Result.success("已退出登录", null);
+    }
+
+    /**
+     * 获取当前登录用户信息
+     */
+    @GetMapping("/info")
+    public Result info(HttpServletRequest request) {
+        HttpSession session = request.getSession(false);
+        User user = session == null ? null : (User) session.getAttribute("loginUser");
         if (user != null) {
             user.setPassword(null);
         }

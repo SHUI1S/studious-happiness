@@ -55,8 +55,10 @@ export default {
   methods: {
     handleCommand(cmd) {
       if (cmd === 'logout') {
-        localStorage.removeItem('user')
-        this.$router.push('/login')
+        this.$http.post('/api/user/logout').finally(() => {
+          localStorage.removeItem('user')
+          this.$router.push('/login')
+        })
       }
     }
   }

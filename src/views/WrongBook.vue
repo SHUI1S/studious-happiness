@@ -91,7 +91,6 @@ export default {
   name: 'WrongBook',
   data() {
     return {
-      userId: JSON.parse(localStorage.getItem('user') || '{}').id || 2,
       searchForm: { subject: '', mastered: '' },
       subjects: [],
       list: [],
@@ -112,7 +111,7 @@ export default {
       })
     },
     loadData() {
-      const params = { userId: this.userId }
+      const params = {}
       if (this.searchForm.subject) params.subject = this.searchForm.subject
       if (this.searchForm.mastered !== '') params.mastered = this.searchForm.mastered
       this.$http.get('/api/wrong/list', { params }).then(res => {
