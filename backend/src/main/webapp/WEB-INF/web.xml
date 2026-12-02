@@ -7,6 +7,14 @@
 
     <display-name>DM Study - AI学习助手与错题分析系统</display-name>
 
+    <!-- 会话 Cookie 路径设为根路径：避免 cookie 绑定上下文 /dm-study 后，
+         前端经代理访问 /api 路径时浏览器不回传 JSESSIONID -->
+    <session-config>
+        <cookie-config>
+            <path>/</path>
+        </cookie-config>
+    </session-config>
+
     <!-- Spring 容器启动 -->
     <context-param>
         <param-name>contextConfigLocation</param-name>

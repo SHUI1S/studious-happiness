@@ -6,6 +6,7 @@ import 'element-ui/lib/theme-chalk/index.css'
 import axios from 'axios'
 
 Vue.use(ElementUI)
+axios.defaults.withCredentials = true
 Vue.prototype.$http = axios
 Vue.config.productionTip = false
 
