@@ -4,6 +4,10 @@
 >
 > **技术基线：JavaEE 8（`javax.*`）+ Spring 5.3 + SpringMVC + MyBatis + Tomcat 9 + JDK 8 + Maven + MySQL 8。本项目未使用 JakartaEE、未使用 `jakarta.*` 包、未使用 Tomcat 10+。**
 
+## 实验报告（实验一 ~ 实验八）
+
+> 完整实验报告与配对部署确认单位于仓库根目录 **[`reports/`](reports/)**，与源码目录平级，可直接打开查阅。
+
 ## 一、项目介绍
 
 本项目是一个基于 **SSM + Vue** 前后端分离架构的 AI 学习助手与错题分析系统，面向学生用户，提供题库管理、错题记录、错题统计分析和个性化学习报告等功能，帮助学生高效复习、查漏补缺。
@@ -71,6 +75,7 @@ studious-happiness/
 ├── mock-server.js                  # 前端演示用 Mock 服务（联调时走后端，勿与后端同端口启动）
 ├── DEPLOY.md                       # 部署与复现说明
 ├── CHECKLIST.md                    # 交付检查清单
+├── reports/                        # 实验一~八报告与配对部署确认单（Word）
 └── README.md
 ```
 
@@ -168,16 +173,16 @@ studious-happiness/
 
 ## 十、实验报告
 
-实验一至实验八报告（Word）存放于 `docs/reports/`：
+实验一至实验八报告（Word）存放于根目录 `reports/`：
 
 | 实验 | 文档 |
 | --- | --- |
-| 实验一 | `docs/reports/实验一 JavaEE8开发环境与Servlet基础.docx` |
-| 实验二 | `docs/reports/实验二 JSP-Servlet-MVC与JDBC-CRUD.docx` |
-| 实验三 | `docs/reports/实验三 会话过滤器JSTL与分层重构.docx` |
-| 实验四 | `docs/reports/实验四 AI辅助编程入门与正式选题.docx` |
-| 实验五 | `docs/reports/实验五 核心业务闭环与首次部署.docx` |
-| 实验六 | `docs/reports/实验六 配对编程与搭档项目部署.docx` |
-| 实验七 | `docs/reports/实验七 双向部署确认与部署加固.docx` |
-| 实验八 | `docs/reports/实验八 GitHub最终提交与课程总结.docx` |
-| 配套表单 | `docs/reports/搭档部署本项目确认单.docx` |
+| 实验一 | `reports/实验一 JavaEE8开发环境与Servlet基础.docx` |
+| 实验二 | `reports/实验二 JSP-Servlet-MVC与JDBC-CRUD.docx` |
+| 实验三 | `reports/实验三 会话过滤器JSTL与分层重构.docx` |
+| 实验四 | `reports/实验四 AI辅助编程入门与正式选题.docx` |
+| 实验五 | `reports/实验五 核心业务闭环与首次部署.docx` |
+| 实验六 | `reports/实验六 配对编程与搭档项目部署.docx` |
+| 实验七 | `reports/实验七 双向部署确认与部署加固.docx` |
+| 实验八 | `reports/实验八 GitHub最终提交与课程总结.docx` |
+| 配套表单 | `reports/搭档部署本项目确认单.docx` |
