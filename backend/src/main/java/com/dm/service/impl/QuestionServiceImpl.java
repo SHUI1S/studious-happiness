@@ -28,11 +28,16 @@ public class QuestionServiceImpl implements QuestionService {
 
     @Override
     public void add(Question question) {
+        validate(question);
         questionMapper.insert(question);
     }
 
     @Override
     public void update(Question question) {
+        if (question.getId() == null) {
+            throw new RuntimeException("题目ID不能为空");
+        }
+        validate(question);
         questionMapper.update(question);
     }
 
@@ -44,5 +49,24 @@ public class QuestionServiceImpl implements QuestionService {
     @Override
     public List<String> getAllSubjects() {
         return questionMapper.selectAllSubjects();
+    }
+
+    /**
+     * 题目必填字段校验
+     */
+    private void validate(Question question) {
+        if (isBlank(question.getSubject())) {
+            throw new RuntimeException("学科不能为空");
+        }
+        if (isBlank(question.getContent())) {
+            throw new RuntimeException("题目内容不能为空");
+        }
+        if (isBlank(question.getAnswer())) {
+            throw new RuntimeException("正确答案不能为空");
+        }
+    }
+
+    private boolean isBlank(String s) {
+        return s == null || s.trim().isEmpty();
     }
 }

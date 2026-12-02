@@ -61,4 +61,10 @@ public interface WrongQuestionMapper {
      * 统计已掌握错题数
      */
     int countMastered(@Param("userId") Integer userId);
+
+    /**
+     * 统计某用户某道题的错题记录数（用于重复加入校验）
+     */
+    int countByUserAndQuestion(@Param("userId") Integer userId,
+                               @Param("questionId") Integer questionId);
 }

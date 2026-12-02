@@ -104,4 +104,9 @@
         SELECT COUNT(*) FROM wrong_question WHERE user_id = #{userId} AND mastered = 1
     </select>
 
+    <select id="countByUserAndQuestion" resultType="int">
+        SELECT COUNT(*) FROM wrong_question
+        WHERE user_id = #{userId} AND question_id = #{questionId}
+    </select>
+
 </mapper>
