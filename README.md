@@ -156,4 +156,12 @@ studious-happiness/
 
 ## 九、配对部署验证
 
-> 待实验六、七双向部署完成后补充：本项目已由 [搭档姓名] 在 [操作系统 + JDK + Tomcat9 + MySQL 环境] 中独立部署成功，证据见 [搭档仓库记录 / issue 链接 / 截图]。
+### 9.1 我方独立部署搭档项目（已完成）
+
+- 搭档仓库：https://github.com/yunling-starter/tax-sytem （简易税务管理 Web 系统，Spring Boot 2.7 + Thymeleaf + MyBatis + MySQL8）
+- 部署环境：Windows + JDK 1.8.0_504 + Maven 3.9.9 + MySQL 8.0.28；搭档项目以可执行 jar 运行于本机 8082 端口
+- 结果：从 `git clone` 开始独立构建，未改动对方业务源码；登录、工作台、纳税人档案、申报管理页面实测通过，走查截图与部署步骤见实验六报告。
+
+### 9.2 搭档独立部署本项目（待回填）
+
+> 待搭档在其环境独立部署本仓库后补充：搭档账号 / 姓名、操作系统 + JDK + Tomcat9 + MySQL 环境、部署结果，附搭档仓库记录 / issue 链接 / 截图。
